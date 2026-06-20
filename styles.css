@@ -1,0 +1,733 @@
+/* ============================================================
+   3D's PVC Innovative - Hoja de Estilos Principal
+   Autor: David
+   Curso: WADE 1000L - Módulo 4
+   Descripción: Estilos para página de negocio de paneles PVC.
+   Incluye: selectores de elemento, clase e ID, modelo de caja,
+   y diseño responsivo con media queries.
+   ============================================================ */
+
+/* ============================================================
+   1. RESET Y VARIABLES GLOBALES
+   Selectores de elemento: *, :root, body
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Modelo de caja: border-box en todos los elementos */
+}
+
+:root {
+  /* Paleta de colores minimalista */
+  --color-primary: #1a1a2e;
+  --color-accent: #c8a96e;
+  --color-accent-light: #e8d5b0;
+  --color-bg: #f8f8f6;
+  --color-bg-dark: #1a1a2e;
+  --color-text: #2d2d2d;
+  --color-text-light: #6b6b6b;
+  --color-white: #ffffff;
+  --color-border: #e0e0e0;
+
+  /* Tipografía */
+  --font-main: 'Inter', sans-serif;
+
+  /* Espaciado */
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+
+  /* Bordes */
+  --radius: 8px;
+  --radius-lg: 16px;
+
+  /* Sombras */
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Selector de elemento: body */
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* Selector de elemento: img */
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--radius);
+  background-color: #ddd; /* Placeholder mientras carga */
+}
+
+/* Selector de elemento: a */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+/* Selector de elemento: ul */
+ul {
+  list-style: none;
+}
+
+/* Selector de elemento: h1, h2, h3 */
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: var(--spacing-sm);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+/* ============================================================
+   2. CLASES UTILITARIAS
+   Selectores de clase: .container, .section-header, .accent
+   ============================================================ */
+
+/* Clase: contenedor centrado con ancho máximo */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md); /* Modelo de caja: padding interno */
+}
+
+/* Clase: encabezado de sección */
+.section-header {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.section-header p {
+  color: var(--color-text-light);
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+/* Clase: variante clara para secciones oscuras */
+.section-header.light h2,
+.section-header.light p {
+  color: var(--color-white);
+}
+
+/* Clase: texto con color acento */
+.accent {
+  color: var(--color-accent);
+}
+
+/* ============================================================
+   3. HEADER Y NAVEGACIÓN
+   Selector de ID: #main-header
+   Selectores de clase: .header-inner, .logo, .nav-links, .btn-nav
+   ============================================================ */
+
+/* ID del header principal */
+#main-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  /* Modelo de caja: padding y border */
+  padding: 1rem 0;
+  box-shadow: var(--shadow);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: -0.5px;
+}
+
+.logo-accent {
+  color: var(--color-accent);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.nav-links a:hover {
+  color: var(--color-accent);
+}
+
+/* Clase: botón de contacto en la navegación */
+.btn-nav {
+  background-color: var(--color-accent);
+  color: var(--color-white) !important;
+  padding: 0.5rem 1.25rem; /* Modelo de caja: padding */
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.btn-nav:hover {
+  background-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   4. HERO SECTION
+   Selector de clase: .hero, .hero-content, .hero-tag, .hero-sub
+   Selectores de elemento: h1
+   ============================================================ */
+
+.hero {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #16213e 60%, #0f3460 100%);
+  color: var(--color-white);
+  padding: var(--spacing-xl) 0;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 700px;
+}
+
+.hero-tag {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+}
+
+.hero-sub {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: var(--spacing-md);
+  max-width: 500px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Clase: botón primario */
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  padding: 0.85rem 2rem; /* Modelo de caja: padding */
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 1rem;
+  border: 2px solid var(--color-accent);
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: var(--color-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(200, 169, 110, 0.4);
+}
+
+/* Clase: botón secundario */
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-white);
+  padding: 0.85rem 2rem; /* Modelo de caja: padding */
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-3px);
+}
+
+/* ============================================================
+   5. SECCIÓN DE SERVICIOS
+   Selector de clase: .servicios, .cards-grid, .card, .card-features
+   Selectores de ID: #card-cocinas, #card-fachadas, #card-custom
+   ============================================================ */
+
+.servicios {
+  padding: var(--spacing-xl) 0;
+  background-color: var(--color-white);
+}
+
+/* Clase: cuadrícula de tarjetas */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+}
+
+/* Clase: tarjeta individual - modelo de caja completo */
+.card {
+  background-color: var(--color-bg);
+  border-radius: var(--radius-lg);
+  padding: 2rem; /* Modelo de caja: padding interno */
+  border: 1px solid var(--color-border); /* Modelo de caja: border */
+  margin: 0; /* Modelo de caja: margin */
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-accent-light);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.card p {
+  color: var(--color-text-light);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Clase: lista de características en la tarjeta */
+.card-features li {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  padding: 0.3rem 0; /* Modelo de caja: padding en list items */
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card-features li::before {
+  content: "✓ ";
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* IDs únicos para cada tarjeta - color de borde superior diferente */
+#card-cocinas {
+  border-top: 4px solid var(--color-accent);
+}
+
+#card-fachadas {
+  border-top: 4px solid var(--color-primary);
+}
+
+#card-custom {
+  border-top: 4px solid #888;
+}
+
+/* ============================================================
+   6. GALERÍA
+   Selector de clase: .galeria, .galeria-grid, .galeria-item
+   Selector de elemento: figure, figcaption
+   ============================================================ */
+
+.galeria {
+  padding: var(--spacing-xl) 0;
+  background-color: var(--color-bg-dark);
+}
+
+/* Clase: cuadrícula de la galería */
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Clase: ítem individual de galería - modelo de caja */
+.galeria-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  height: 250px; /* Modelo de caja: altura fija */
+  margin: 0;
+  cursor: pointer;
+}
+
+.galeria-item img {
+  height: 100%;
+  border-radius: var(--radius-lg);
+  transition: transform 0.4s ease;
+}
+
+.galeria-item:hover img {
+  transform: scale(1.05);
+}
+
+/* Selector de elemento: figcaption */
+figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.75));
+  color: var(--color-white);
+  padding: 1rem; /* Modelo de caja: padding */
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+/* ============================================================
+   7. SECCIÓN NOSOTROS
+   Selector de clase: .nosotros, .nosotros-inner, .stats, .stat
+   ============================================================ */
+
+.nosotros {
+  padding: var(--spacing-xl) 0;
+  background-color: var(--color-white);
+}
+
+.nosotros-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+  align-items: center;
+}
+
+.nosotros-texto h2 {
+  margin-bottom: var(--spacing-sm);
+}
+
+.nosotros-texto p {
+  color: var(--color-text-light);
+  margin-bottom: 1rem;
+}
+
+.nosotros-imagen {
+  height: 400px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* Clase: estadísticas del negocio */
+.stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md); /* Modelo de caja: padding */
+  border-top: 1px solid var(--color-border); /* Modelo de caja: border */
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-num {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+}
+
+/* ============================================================
+   8. SECCIÓN CONTACTO
+   Selector de clase: .contacto, .contacto-inner, .contacto-form
+   Selector de clase: .form-group, .btn-submit, .contacto-info
+   ============================================================ */
+
+.contacto {
+  padding: var(--spacing-xl) 0;
+  background-color: var(--color-bg);
+}
+
+.contacto-inner {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--spacing-lg);
+  align-items: start;
+}
+
+/* Clase: formulario de contacto */
+.contacto-form {
+  background-color: var(--color-white);
+  padding: 2.5rem; /* Modelo de caja: padding */
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border); /* Modelo de caja: border */
+  box-shadow: var(--shadow);
+}
+
+/* Clase: grupo de campo del formulario */
+.form-group {
+  margin-bottom: 1.25rem; /* Modelo de caja: margin inferior */
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 0.4rem;
+}
+
+/* Selector de elemento: input, select, textarea */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.75rem 1rem; /* Modelo de caja: padding */
+  border: 1px solid var(--color-border); /* Modelo de caja: border */
+  border-radius: var(--radius);
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: border-color 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(200, 169, 110, 0.15);
+}
+
+/* Clase: botón de envío */
+.btn-submit {
+  width: 100%;
+  padding: 1rem; /* Modelo de caja: padding */
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.btn-submit:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Clase: panel de información de contacto */
+.contacto-info {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 2.5rem; /* Modelo de caja: padding */
+  border-radius: var(--radius-lg);
+}
+
+.contacto-info h3 {
+  color: var(--color-accent);
+  margin-bottom: var(--spacing-sm);
+  font-size: 1.3rem;
+}
+
+.contacto-info p {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* Clase: links de redes sociales */
+.social-links {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: var(--spacing-sm);
+}
+
+.social-btn {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+  padding: 0.5rem 1rem; /* Modelo de caja: padding */
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.2); /* Modelo de caja: border */
+}
+
+.social-btn:hover {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+/* ============================================================
+   9. FOOTER
+   Selector de ID: #main-footer
+   Selector de clase: .footer-inner, .footer-logo, .footer-copy, .footer-nav
+   ============================================================ */
+
+#main-footer {
+  background-color: var(--color-primary);
+  color: rgba(255, 255, 255, 0.7);
+  padding: var(--spacing-md) 0; /* Modelo de caja: padding */
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.footer-copy {
+  font-size: 0.85rem;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-nav a {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.footer-nav a:hover {
+  color: var(--color-accent);
+}
+
+/* ============================================================
+   10. DISEÑO RESPONSIVO - MEDIA QUERIES
+   Adaptación para tablets y móviles
+   ============================================================ */
+
+/* Tablet: pantallas de 768px a 1024px */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .galeria-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nosotros-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .nosotros-imagen {
+    height: 300px;
+    order: -1; /* La imagen sube primero en tablet */
+  }
+
+  .contacto-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Móvil: pantallas menores a 768px */
+@media (max-width: 768px) {
+
+  /* Ocultar navegación completa en móvil (simplificado) */
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    min-height: 70vh;
+    padding: var(--spacing-lg) 0;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria-item {
+    height: 200px;
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-nav {
+    justify-content: center;
+  }
+
+  .contacto-form {
+    padding: 1.5rem; /* Modelo de caja: menos padding en móvil */
+  }
+
+  .contacto-info {
+    padding: 1.5rem;
+  }
+}
+
+/* Móvil pequeño: pantallas menores a 480px */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+  }
+}
